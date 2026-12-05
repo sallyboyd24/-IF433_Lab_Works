@@ -77,6 +77,16 @@ fun main() {
     val totalPnl = loadedData.sumOf { it.pnl }
 
 
+    println("=== CRYPTO TRADE HISTORY ===")
+
+    loadedData.forEach {
+        println(it)
+    }
+
+    println("==== TOTAL PnL BERSIH: $totalPnl ====")
+
+
+
 
 
 }
