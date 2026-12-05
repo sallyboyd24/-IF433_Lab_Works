@@ -1,4 +1,6 @@
-package oop_142140_SallyZahara.Week13
+
+package oop_142140_SallyZahara.week13
+
 import java.io.File
 
 fun main() {
@@ -20,10 +22,17 @@ fun main() {
 
     safeFile.printWriter().use { out ->
         for (i in 1..100) {
-                out.println("Safe Log entry #$i: System status OK.")
+            out.println("Safe Log entry #$i: System status OK.")
         }
     }
 
     println("100 baris log berhasil di-generate dengan sangat aman.")
-}
 
+    println("\n=== TEST BUFFERED READER ===")
+
+    safeFile.bufferedReader().use { reader ->
+        reader.lineSequence().take(5).forEach { line ->
+            println("Stream Read: $line")
+        }
+    }
+}
