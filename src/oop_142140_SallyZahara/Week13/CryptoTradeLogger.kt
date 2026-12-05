@@ -44,6 +44,9 @@ fun saveTrades(trades: List<TradeRecord>, path: String) {
 }
 
 
+
+
+
 fun loadTrades(path: String): List<TradeRecord> {
     return try {
         File(path).readLines().mapNotNull {
@@ -64,6 +67,12 @@ fun main() {
     )
 
     saveTrades(trades, "crypto_trades.csv")
+
+
+    File("crypto_trades.csv").appendText(
+        "CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n"
+    )
+
 }
 
 
